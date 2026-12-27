@@ -92,31 +92,40 @@ internal fun HomeworkScreen(config: Config) {
         prefs.edit().putString("tasks", save(updated)).apply()
     }
 
-    TopLine(LocalDate.now())
+    TopLine("Домашка", LocalDate.now())
     val open = tasks.count { !it.done }
+    Halftone(if (open == 0) "✓" else open.toString(), Modifier.fillMaxWidth().height(170.dp))
     Text(
         if (open == 0) "Всё сделано" else "$open ${plural(open, "задание", "задания", "заданий")}",
-        style = sans(32.sp),
+        modifier = Modifier.padding(horizontal = 4.dp),
+        style = heading(28.sp),
     )
-    tasks.sortedWith(compareBy<Task> { it.done }.thenBy { it.due ?: LocalDate.MAX }).forEach { task ->
-        Row(
-            Modifier.card().clickable { change(tasks.map { if (it.id == task.id) it.copy(done = !it.done) else it }) }
-                .padding(start = 18.dp, top = 10.dp, bottom = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                val due = task.due?.let { " · к ${it.dayMonth}" } ?: ""
-                Text(task.subject.uppercase() + if (task.done) " · СДЕЛАНО" else due, style = label(11.sp))
-                Text(
-                    task.text,
-                    style = sans(19.sp, color = if (task.done) Palette.Secondary else Palette.Text)
-                        .copy(textDecoration = if (task.done) TextDecoration.LineThrough else TextDecoration.None),
-                )
+    if (tasks.isNotEmpty()) {
+        val sorted = tasks.sortedWith(compareBy<Task> { it.done }.thenBy { it.due ?: LocalDate.MAX })
+        Sheet {
+            sorted.forEachIndexed { index, task ->
+                Row(
+                    Modifier
+                        .clickable { change(tasks.map { if (it.id == task.id) it.copy(done = !it.done) else it }) }
+                        .padding(start = 18.dp, top = 12.dp, bottom = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val due = task.due?.let { " · к ${it.spoken}" } ?: ""
+                        Text(task.subject + if (task.done) " · сделано" else due, style = body(12.sp, Palette.Secondary))
+                        Text(
+                            task.text,
+                            style = body(17.sp, if (task.done) Palette.Secondary else Palette.Text, strong = true)
+                                .copy(textDecoration = if (task.done) TextDecoration.LineThrough else TextDecoration.None),
+                        )
+                    }
+                    DeleteButton("Удалить задание") { change(tasks.filter { it.id != task.id }) }
+                }
+                if (index < sorted.lastIndex) RowDivider(18)
             }
-            DeleteButton("Удалить задание") { change(tasks.filter { it.id != task.id }) }
         }
     }
-    PillButton("+ ДОБАВИТЬ ЗАДАНИЕ", onClick = { adding = true })
+    SolidButton("Добавить задание") { adding = true }
 
     if (adding) {
         val subjects = remember(config) { config.week.flatten().map { it.trim() }.filter { it.isNotEmpty() }.distinct() }
@@ -125,7 +134,7 @@ internal fun HomeworkScreen(config: Config) {
         AlertDialog(
             onDismissRequest = { adding = false },
             containerColor = Palette.Card,
-            title = { Text("Новое задание", style = sans(20.sp)) },
+            title = { Text("Новое задание", style = heading(20.sp)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (subjects.isEmpty()) {
@@ -137,10 +146,10 @@ internal fun HomeworkScreen(config: Config) {
                                     name,
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(14.dp))
-                                        .background(if (name == subject) Palette.Accent else Palette.Background)
+                                        .background(if (name == subject) Palette.Text else Palette.Background)
                                         .clickable { subject = name }
                                         .padding(horizontal = 14.dp, vertical = 10.dp),
-                                    style = sans(14.sp, color = if (name == subject) Color.White else Palette.Text),
+                                    style = body(14.sp, if (name == subject) Palette.Background else Palette.Text, strong = true),
                                 )
                             }
                         }

@@ -248,7 +248,7 @@ private fun SundayRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
             checked = checked,
             onCheckedChange = null,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Palette.Text,
+                checkedThumbColor = Palette.Background,
                 checkedTrackColor = Palette.Accent,
                 checkedBorderColor = Palette.Accent,
                 uncheckedThumbColor = Palette.Secondary,

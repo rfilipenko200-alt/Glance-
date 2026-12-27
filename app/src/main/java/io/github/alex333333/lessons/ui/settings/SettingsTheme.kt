@@ -28,9 +28,9 @@ import io.github.alex333333.lessons.ui.AppFonts
 internal object Palette {
     var light by mutableStateOf(false)
 
-    val Background: Color get() = if (light) Color(0xFFF7F7F9) else Color(0xFF0E0D12)
-    val Card: Color get() = if (light) Color(0xFFFFFFFF) else Color(0xFF1F1E27)
-    val WidgetCard: Color get() = if (light) Color(0xFFFFFFFF) else Color(0xFF1F1E27)
+    val Background: Color get() = if (light) Color(0xFFF2F2F2) else Color(0xFF0B0B0B)
+    val Card: Color get() = if (light) Color(0xFFFFFFFF) else Color(0xFF1C1C1C)
+    val WidgetCard: Color get() = if (light) Color(0xFFFFFFFF) else Color(0xFF1C1C1C)
     val WidgetDotOff: Color get() = if (light) Color(0xFFE4E4E8) else Color(0xFF2E2E30)
     val Band: Color get() = if (light) Color(0xFFE3E9FA) else Color(0xFF2A2A2D)
     val SheetBorder: Color get() = if (light) Color(0xFFE4E5E9) else Color(0xFF2E2E30)
@@ -42,7 +42,7 @@ internal object Palette {
     val Text: Color get() = if (light) Color(0xFF0E0D12) else Color(0xFFFFFFFF)
     val Secondary: Color get() = if (light) Color(0xFF6B7080) else Color(0xFF9A9A9E)
     val Soft: Color get() = if (light) Color(0xFF3C3F4A) else Color(0xFFC4C4C8)
-    val Accent: Color get() = if (light) Color(0xFF3B7DF0) else Color(0xFF4F8DF7)
+    val Accent: Color get() = if (light) Color(0xFF0B0B0B) else Color(0xFFFFFFFF)
     val Error: Color get() = if (light) Color(0xFFD93636) else Color(0xFFFF5A5A)
     val ActiveHint: Color get() = if (light) Color(0xFFC4C4C8) else Color(0xFF4A4A4E)
 }
@@ -73,7 +73,7 @@ internal fun SettingsTheme(content: @Composable () -> Unit) {
     val base = if (Palette.light) lightColorScheme() else darkColorScheme()
     val colors = base.copy(
         primary = Palette.Accent,
-        onPrimary = Color.White,
+        onPrimary = Palette.Background,
         primaryContainer = Palette.Text,
         onPrimaryContainer = Palette.Background,
         background = Palette.Background,
