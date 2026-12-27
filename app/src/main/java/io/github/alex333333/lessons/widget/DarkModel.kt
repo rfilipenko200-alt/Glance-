@@ -26,6 +26,7 @@ internal data class DarkModel(
     val cardTime: String = "",
     /** Label to value pairs under the card. */
     val rows: List<Pair<String, String>> = emptyList(),
+    val light: Boolean = false,
 )
 
 private val months = listOf("ЯНВ", "ФЕВ", "МАР", "АПР", "МАЯ", "ИЮН", "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК")
@@ -63,7 +64,10 @@ private fun DarkModel.withCard(config: Config, upcoming: Upcoming?, label: Strin
     )
 }
 
-internal fun darkModel(config: Config, now: LocalDateTime): DarkModel {
+internal fun darkModel(config: Config, now: LocalDateTime): DarkModel =
+    content(config, now).copy(light = config.light)
+
+private fun content(config: Config, now: LocalDateTime): DarkModel {
     val today = now.toLocalDate()
     val date = "${days[today.dayOfWeek.value - 1]}, ${shortDate(today)}"
     return when (val state = ScheduleCalculator.stateAt(config, now)) {

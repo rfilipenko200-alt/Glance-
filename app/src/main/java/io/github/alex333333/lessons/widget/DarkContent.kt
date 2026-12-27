@@ -2,6 +2,8 @@ package io.github.alex333333.lessons.widget
 
 import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -31,14 +33,35 @@ import androidx.glance.unit.ColorProvider
 import io.github.alex333333.lessons.MainActivity
 import io.github.alex333333.lessons.R
 
-private val White = Color(0xFFF7F8FA)
-private val Grey = Color(0xFF8D93A3)
+private class Skin(
+    val ink: Color,
+    val grey: Color,
+    val accentText: Color,
+    val track: Color,
+    val background: Int,
+    val card: Int,
+    val clockBig: Int,
+    val clockSmall: Int,
+)
+
 private val Blue = Color(0xFF4F8DF7)
-private val LightBlue = Color(0xFF7FAAF7)
-private val Track = Color(0xFF2D2C36)
+
+private val DarkSkin = Skin(
+    Color(0xFFF7F8FA), Color(0xFF8D93A3), Color(0xFF7FAAF7), Color(0xFF2D2C36),
+    R.drawable.dark_widget_bg, R.drawable.dark_widget_card,
+    R.layout.dark_clock_big, R.layout.dark_clock_small,
+)
+
+private val LightSkin = Skin(
+    Color(0xFF0E0D12), Color(0xFF6B7080), Color(0xFF3B6FD4), Color(0xFFE5E6EA),
+    R.drawable.light_widget_bg, R.drawable.light_widget_card,
+    R.layout.light_clock_big, R.layout.light_clock_small,
+)
+
+private val LocalSkin = compositionLocalOf { DarkSkin }
 
 @Composable
-private fun Label(text: String, color: Color = Grey, size: Int = 10) = Text(
+private fun Label(text: String, color: Color = LocalSkin.current.grey, size: Int = 10) = Text(
     text,
     style = TextStyle(color = ColorProvider(color), fontSize = size.sp, fontFamily = FontFamily.Monospace),
     maxLines = 1,
@@ -47,14 +70,21 @@ private fun Label(text: String, color: Color = Grey, size: Int = 10) = Text(
 @Composable
 private fun Bold(text: String, size: Int) = Text(
     text,
-    style = TextStyle(color = ColorProvider(White), fontSize = size.sp, fontWeight = FontWeight.Bold),
+    style = TextStyle(color = ColorProvider(LocalSkin.current.ink), fontSize = size.sp, fontWeight = FontWeight.Bold),
     maxLines = 1,
 )
 
 @Composable
 internal fun DarkContent(model: DarkModel, wide: Boolean) {
+    CompositionLocalProvider(LocalSkin provides if (model.light) LightSkin else DarkSkin) {
+        Root(model, wide)
+    }
+}
+
+@Composable
+private fun Root(model: DarkModel, wide: Boolean) {
     val modifier = GlanceModifier.fillMaxSize()
-        .background(ImageProvider(R.drawable.dark_widget_bg))
+        .background(ImageProvider(LocalSkin.current.background))
         .padding(14.dp)
         .clickable(actionStartActivity<MainActivity>())
     if (wide) Wide(model, modifier) else Small(model, modifier)
@@ -69,7 +99,7 @@ private fun Progress(progress: Float) = LinearProgressIndicator(
     progress = progress,
     modifier = GlanceModifier.fillMaxWidth().height(5.dp),
     color = ColorProvider(Blue),
-    backgroundColor = ColorProvider(Track),
+    backgroundColor = ColorProvider(LocalSkin.current.track),
 )
 
 @Composable
@@ -78,8 +108,8 @@ private fun Wide(model: DarkModel, modifier: GlanceModifier) {
     Row(modifier) {
         Column(GlanceModifier.width(half).fillMaxHeight()) {
             Bold("Glance.", 14)
-            Clock(R.layout.dark_clock_big)
-            Label(model.status, LightBlue)
+            Clock(LocalSkin.current.clockBig)
+            Label(model.status, LocalSkin.current.accentText)
             if (model.subject.isNotEmpty()) Bold(model.subject, 17)
             Spacer(GlanceModifier.defaultWeight())
             model.progress?.let {
@@ -102,8 +132,8 @@ private fun Wide(model: DarkModel, modifier: GlanceModifier) {
                 Card(model, titleSize = 19)
                 Spacer(GlanceModifier.defaultWeight())
                 model.rows.forEach { (label, value) ->
-                    Label(label, Grey, 9)
-                    Label(value, White, 10)
+                    Label(label, LocalSkin.current.grey, 9)
+                    Label(value, LocalSkin.current.ink, 10)
                 }
             }
         }
@@ -117,12 +147,12 @@ private fun Small(model: DarkModel, modifier: GlanceModifier) {
         Row(GlanceModifier.fillMaxWidth()) {
             Bold("Glance.", 13)
             Spacer(GlanceModifier.defaultWeight())
-            Label(model.date, Grey, 9)
+            Label(model.date, LocalSkin.current.grey, 9)
         }
-        Clock(R.layout.dark_clock_small)
+        Clock(LocalSkin.current.clockSmall)
         Label(
             if (model.subject.isEmpty()) model.status else "${model.status} · ${model.subject.uppercase()}",
-            LightBlue,
+            LocalSkin.current.accentText,
         )
         Spacer(GlanceModifier.defaultWeight())
         if (model.cardTitle.isNotEmpty()) Card(model, titleSize = 17)
@@ -132,7 +162,7 @@ private fun Small(model: DarkModel, modifier: GlanceModifier) {
                 Row(GlanceModifier.fillMaxWidth()) {
                     Label(label)
                     Spacer(GlanceModifier.defaultWeight())
-                    Label(value, White)
+                    Label(value, LocalSkin.current.ink)
                 }
             }
         }
@@ -143,11 +173,11 @@ private fun Small(model: DarkModel, modifier: GlanceModifier) {
 private fun Card(model: DarkModel, titleSize: Int) {
     Column(
         GlanceModifier.fillMaxWidth()
-            .background(ImageProvider(R.drawable.dark_widget_card))
+            .background(ImageProvider(LocalSkin.current.card))
             .padding(horizontal = 10.dp, vertical = 7.dp),
     ) {
-        Label(model.cardLabel, Grey, 8)
+        Label(model.cardLabel, LocalSkin.current.grey, 8)
         Bold(model.cardTitle, titleSize)
-        Label(model.cardTime, White, 10)
+        Label(model.cardTime, LocalSkin.current.ink, 10)
     }
 }

@@ -47,6 +47,7 @@ internal fun BellsTab(config: Config, onUpdate: ConfigUpdate) {
     var editing by remember { mutableStateOf<TimeEdit?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
+        BulkBells(config, onUpdate)
         if (config.bells.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 config.bells.forEachIndexed { index, bell ->

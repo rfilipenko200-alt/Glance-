@@ -23,6 +23,8 @@ data class Config(
     val bells: List<Bell> = emptyList(),
     val week: List<List<String>> = List(7) { emptyList() },
     val sundayEnabled: Boolean = false,
+    /** White theme for the app and the Glance widgets. */
+    val light: Boolean = false,
     val font: FontChoice = FontChoice.NotoSerif,
     val weight: FontWeightChoice = FontWeightChoice.Regular,
     /** One-day changes and cancellations, sorted by date. See Calendar.kt. */

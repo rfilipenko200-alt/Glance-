@@ -49,6 +49,10 @@ private val FontWeightChoice.label: String
 internal fun LookTab(config: Config, onUpdate: ConfigUpdate) {
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionLabel("ТЕМА")
+            ThemeSelector(config.light) { light -> onUpdate { it.copy(light = light) } }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionLabel("ШРИФТ")
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (font in FontChoice.entries) {
@@ -64,13 +68,41 @@ internal fun LookTab(config: Config, onUpdate: ConfigUpdate) {
         }
         Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                "Светлая или тёмная тема виджета берётся из настроек телефона.",
+                "Тема меняет приложение и виджеты Glance 4×2 и 2×2.",
                 style = bodyStyle(13.sp, color = Palette.Secondary).copy(lineHeight = 19.sp),
             )
             Text(
                 "Шрифты Noto Serif, Roboto Serif, Inter и Martian Mono — SIL Open Font License 1.1",
                 style = bodyStyle(11.sp, color = Palette.Secondary).copy(lineHeight = 15.sp),
             )
+        }
+    }
+}
+
+@Composable
+private fun ThemeSelector(light: Boolean, onSelect: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .border(1.dp, Palette.Border, CircleShape)
+            .padding(4.dp)
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        for ((value, name) in listOf(false to "Чёрная", true to "Белая")) {
+            val isSelected = value == light
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clip(CircleShape)
+                    .background(if (isSelected) Palette.Text else Color.Transparent)
+                    .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(value) }),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(name, style = bodyStyle(15.sp, medium = true, color = if (isSelected) Palette.Background else Palette.Text))
+            }
         }
     }
 }

@@ -1,5 +1,9 @@
 package io.github.alex333333.lessons.ui.settings
 
+import android.app.Activity
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,7 +37,7 @@ internal enum class SettingsTab(val label: String, val subtitle: String) {
     Bells("ЗВОНКИ", "ТАК ВИДЖЕТ ВЫГЛЯДИТ СЕЙЧАС"),
     Week("НЕДЕЛЯ", "ПРЕДМЕТЫ ПО ДНЯМ НЕДЕЛИ"),
     Changes("ЗАМЕНЫ", "ОТМЕНЫ, ЗАМЕНЫ, КАНИКУЛЫ"),
-    Look("ВИД", "ШРИФТ НАЗВАНИЙ УРОКОВ"),
+    Look("ВИД", "ТЕМА И ШРИФТ"),
 }
 
 @Composable
@@ -54,10 +58,23 @@ fun SettingsApp() {
             .safeDrawingPadding()
             .imePadding()
 
+        val light = config?.light == true
+        val view = LocalView.current
+        SideEffect {
+            Palette.light = light
+            (view.context as? Activity)?.window?.let { window ->
+                val bars = WindowCompat.getInsetsController(window, view)
+                bars.isAppearanceLightStatusBars = light
+                bars.isAppearanceLightNavigationBars = light
+            }
+        }
+        var section by rememberSaveable { mutableStateOf(Section.Today) }
+
         Box(
             Modifier
                 .fillMaxSize()
-                .background(Palette.Background),
+                .background(Palette.Background)
+                .glow(),
         ) {
             // Blank until the stored config arrives, so defaults never flash.
             val current = config
@@ -65,25 +82,41 @@ fun SettingsApp() {
             when {
                 current == null -> Unit
                 day != null -> ChangeDayEditor(current, day, update, onClose = { editingDay = null }, modifier = screen)
-                else -> tabsState.SaveableStateProvider("tabs") {
-                    Column(
-                        modifier = screen
-                            .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp, vertical = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(20.dp),
-                    ) {
-                        Header(tab.subtitle)
-                        PreviewCard(current)
-                        PillTabs(tab) {
-                            focusManager.clearFocus()
-                            tab = it
+                else -> Column(screen) {
+                    Box(Modifier.weight(1f)) {
+                        tabsState.SaveableStateProvider(section.name) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .verticalScroll(rememberScrollState())
+                                    .padding(horizontal = 16.dp, vertical = 20.dp),
+                                verticalArrangement = Arrangement.spacedBy(16.dp),
+                            ) {
+                                when (section) {
+                                    Section.Today -> TodayScreen(current, onSetup = { section = Section.Settings })
+                                    Section.Week -> WeekScreen(current)
+                                    Section.Homework -> HomeworkScreen(current)
+                                    Section.Settings -> {
+                                        Header(tab.subtitle)
+                                        PreviewCard(current)
+                                        PillTabs(tab) {
+                                            focusManager.clearFocus()
+                                            tab = it
+                                        }
+                                        when (tab) {
+                                            SettingsTab.Bells -> BellsTab(current, update)
+                                            SettingsTab.Week -> ScheduleTab(current, update, onAddBells = { tab = SettingsTab.Bells })
+                                            SettingsTab.Changes -> ChangesTab(current, update, onEditDay = { editingDay = it })
+                                            SettingsTab.Look -> LookTab(current, update)
+                                        }
+                                    }
+                                }
+                            }
                         }
-                        when (tab) {
-                            SettingsTab.Bells -> BellsTab(current, update)
-                            SettingsTab.Week -> ScheduleTab(current, update, onAddBells = { tab = SettingsTab.Bells })
-                            SettingsTab.Changes -> ChangesTab(current, update, onEditDay = { editingDay = it })
-                            SettingsTab.Look -> LookTab(current, update)
-                        }
+                    }
+                    BottomBar(section) {
+                        focusManager.clearFocus()
+                        section = it
                     }
                 }
             }

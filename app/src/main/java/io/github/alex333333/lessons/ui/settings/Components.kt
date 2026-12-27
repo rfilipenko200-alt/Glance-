@@ -276,7 +276,7 @@ internal fun RoundButton(text: String, primary: Boolean, onClick: () -> Unit, mo
 
 /** Current time, ticking at the start of every minute. */
 @Composable
-private fun rememberNow(): LocalDateTime {
+internal fun rememberNow(): LocalDateTime {
     val now by produceState(LocalDateTime.now()) {
         while (true) {
             val t = LocalDateTime.now()

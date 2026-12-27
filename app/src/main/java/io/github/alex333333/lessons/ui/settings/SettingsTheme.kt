@@ -3,10 +3,14 @@ package io.github.alex333333.lessons.ui.settings
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
@@ -20,27 +24,27 @@ import io.github.alex333333.lessons.core.FontChoice
 import io.github.alex333333.lessons.core.FontWeightChoice
 import io.github.alex333333.lessons.ui.AppFonts
 
-/** The settings screen is always dark, in graphite with a blue accent. */
+/** Graphite or white, with a blue accent. Reading a colour recomposes when the theme flips. */
 internal object Palette {
-    val Background = Color(0xFF0F0F10)
-    val Card = Color(0xFF1B1B1D)
-    /** The widget's own background, for the live preview. */
-    val WidgetCard = Color(0xFF1B1B1D)
-    val WidgetDotOff = Color(0xFF2E2E30)
-    /** Selected range in the calendar. */
-    val Band = Color(0xFF2A2A2D)
-    val SheetBorder = Color(0xFF2E2E30)
-    val Border = Color(0xFF3A3A3E)
-    val Divider = Color(0xFF262629)
-    val Muted = Color(0xFF5C5C60)
-    val Placeholder = Color(0xFF727276)
-    val DotOff = Color(0xFF1F1F21)
-    val Text = Color(0xFFFFFFFF)
-    val Secondary = Color(0xFF9A9A9E)
-    /** Quieter body text and weekend days, between [Secondary] and [Text]. */
-    val Soft = Color(0xFFC4C4C8)
-    val Accent = Color(0xFF3A84FE)
-    val Error = Color(0xFFFF5A5A)
+    var light by mutableStateOf(false)
+
+    val Background: Color get() = if (light) Color(0xFFF7F7F9) else Color(0xFF0E0D12)
+    val Card: Color get() = if (light) Color(0xFFFFFFFF) else Color(0xFF1F1E27)
+    val WidgetCard: Color get() = if (light) Color(0xFFFFFFFF) else Color(0xFF1F1E27)
+    val WidgetDotOff: Color get() = if (light) Color(0xFFE4E4E8) else Color(0xFF2E2E30)
+    val Band: Color get() = if (light) Color(0xFFE3E9FA) else Color(0xFF2A2A2D)
+    val SheetBorder: Color get() = if (light) Color(0xFFE4E5E9) else Color(0xFF2E2E30)
+    val Border: Color get() = if (light) Color(0xFFC9CAD0) else Color(0xFF3A3A3E)
+    val Divider: Color get() = if (light) Color(0xFFE9EAEE) else Color(0xFF262629)
+    val Muted: Color get() = if (light) Color(0xFFA4A7B0) else Color(0xFF5C5C60)
+    val Placeholder: Color get() = if (light) Color(0xFF8A8D96) else Color(0xFF727276)
+    val DotOff: Color get() = if (light) Color(0xFFE9E9ED) else Color(0xFF1F1F21)
+    val Text: Color get() = if (light) Color(0xFF0E0D12) else Color(0xFFFFFFFF)
+    val Secondary: Color get() = if (light) Color(0xFF6B7080) else Color(0xFF9A9A9E)
+    val Soft: Color get() = if (light) Color(0xFF3C3F4A) else Color(0xFFC4C4C8)
+    val Accent: Color get() = if (light) Color(0xFF3B7DF0) else Color(0xFF4F8DF7)
+    val Error: Color get() = if (light) Color(0xFFD93636) else Color(0xFFFF5A5A)
+    val ActiveHint: Color get() = if (light) Color(0xFFC4C4C8) else Color(0xFF4A4A4E)
 }
 
 /** Bundled fonts wrapped for Compose. Weights are baked into each typeface (variable fonts). */
@@ -66,9 +70,10 @@ internal fun SettingsTheme(content: @Composable () -> Unit) {
         )
     }
     // Only the time picker dialog and text selection read the Material scheme.
-    val colors = darkColorScheme(
+    val base = if (Palette.light) lightColorScheme() else darkColorScheme()
+    val colors = base.copy(
         primary = Palette.Accent,
-        onPrimary = Palette.Text,
+        onPrimary = Color.White,
         primaryContainer = Palette.Text,
         onPrimaryContainer = Palette.Background,
         background = Palette.Background,
