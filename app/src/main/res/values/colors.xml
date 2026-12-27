@@ -1,10 +1,13 @@
-<color name="w_dark_bg">#0D0D12</color>
-<color name="w_dark_surface">#1E1E28</color>
-<color name="w_dark_stroke">#2E2E3A</color>
-<color name="w_dark_divider">#3A3A48</color>
-<color name="w_dark_text">#F8FAFC</color>
-<color name="w_dark_text_secondary">#94A3B8</color>
-<color name="w_dark_date">#CBD5E1</color>
-<color name="w_dark_accent">#4F8CFF</color>
-<color name="w_dark_accent_soft">#7AB0FF</color>
-<color name="w_dark_progress_bg">#2A2A38</color>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_dark_bg">#0D0D12</color>
+    <color name="w_dark_surface">#1E1E28</color>
+    <color name="w_dark_stroke">#2E2E3A</color>
+    <color name="w_dark_divider">#3A3A48</color>
+    <color name="w_dark_text">#F8FAFC</color>
+    <color name="w_dark_text_secondary">#94A3B8</color>
+    <color name="w_dark_date">#CBD5E1</color>
+    <color name="w_dark_accent">#4F8CFF</color>
+    <color name="w_dark_accent_soft">#7AB0FF</color>
+    <color name="w_dark_progress_bg">#2A2A38</color>
+</resources>
