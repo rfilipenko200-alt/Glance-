@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="widget_window">#0D0D12</color>
     <color name="w_dark_bg">#0D0D12</color>
     <color name="w_dark_surface">#1E1E28</color>
     <color name="w_dark_stroke">#2E2E3A</color>
