@@ -162,7 +162,7 @@ private fun WeightSelector(font: FontChoice, selected: FontWeightChoice, onSelec
 @Composable
 private fun LookTabPreview() {
     SettingsTheme {
-        Box(Modifier.background(Color.Black).padding(16.dp)) {
+        Box(Modifier.background(Palette.Background).padding(16.dp)) {
             LookTab(Config(font = FontChoice.RobotoSerif), onUpdate = {})
         }
     }

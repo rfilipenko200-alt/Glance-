@@ -104,12 +104,12 @@ internal fun DotMatrixText(
 internal fun Header(subtitle: String) {
     Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         DotMatrixText(
-            text = "УРОКИ",
+            text = "GLANCE",
             modifier = Modifier
                 .padding(bottom = 6.dp)
                 .semantics {
                     heading()
-                    contentDescription = "Уроки"
+                    contentDescription = "Glance"
                 },
         )
         Text(subtitle, style = monoStyle(11.sp))
@@ -393,7 +393,7 @@ private class PreviewText(
                 countdown = null,
                 countdownTarget = "",
             )
-            WidgetState.NotConfigured -> PreviewText("УРОКИ", null, null, null, "")
+            WidgetState.NotConfigured -> PreviewText("GLANCE", null, null, null, "")
         }
     }
 }

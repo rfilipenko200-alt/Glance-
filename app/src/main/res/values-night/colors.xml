@@ -2,6 +2,6 @@
 <resources>
     <color name="widget_bg">#1B1B1D</color>
     <color name="widget_text">#FFFFFF</color>
-    <color name="widget_sub">#8E8E8E</color>
-    <color name="widget_accent">#D71921</color>
+    <color name="widget_sub">#9A9A9E</color>
+    <color name="widget_accent">#3A84FE</color>
 </resources>

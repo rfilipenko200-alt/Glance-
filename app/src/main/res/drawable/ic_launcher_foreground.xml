@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A "G" inside a blue ring with a dot. Fits the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.057416" android:scaleY="0.057416">
+        <path
+            android:fillColor="#3A84FE"
+            android:pathData="M203,627a424,424 0,1 0,848 0a424,424 0,1 0,-848 0ZM240,627a387,387 0,1 1,774 0a387,387 0,1 1,-774 0Z" />
+        <path
+            android:fillColor="#3A84FE"
+            android:pathData="M598.5,313a28.5,28.5 0,1 0,57 0a28.5,28.5 0,1 0,-57 0Z" />
+        <group android:translateX="0.5" android:translateY="18">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M830,531C802,448 724,394 630,394C499,394 403,490 403,610C403,733 501,824 628,824C756,824 850,731 850,606L849,586L623,586L623,660L729,660C716,703 678,731 630,731C562,731 511,677 511,607C511,535 563,481 630,481C671,481 703,500 719,531Z" />
+        </group>
+    </group>
+</vector>

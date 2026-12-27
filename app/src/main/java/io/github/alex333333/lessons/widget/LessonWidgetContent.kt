@@ -226,7 +226,7 @@ private class Pen(private val context: Context, private val s: Float, config: Co
 private fun describe(state: WidgetState): Face = when (state) {
     WidgetState.NotConfigured -> Face(
         live = true,
-        status = "УРОКИ",
+        status = "GLANCE",
         digits = "--",
         digitsDim = true,
         next = "Нажми, чтобы добавить расписание",

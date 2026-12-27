@@ -26,7 +26,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
@@ -221,7 +220,7 @@ private fun BellsTabPreview() {
         ),
     )
     SettingsTheme {
-        Box(Modifier.background(Color.Black).padding(16.dp)) {
+        Box(Modifier.background(Palette.Background).padding(16.dp)) {
             BellsTab(config, onUpdate = {})
         }
     }

@@ -20,26 +20,26 @@ import io.github.alex333333.lessons.core.FontChoice
 import io.github.alex333333.lessons.core.FontWeightChoice
 import io.github.alex333333.lessons.ui.AppFonts
 
-/** The settings screen is always dark, in Nothing's black / white / red. */
+/** The settings screen is always dark, in graphite with a blue accent. */
 internal object Palette {
-    val Background = Color(0xFF000000)
-    val Card = Color(0xFF111111)
+    val Background = Color(0xFF0F0F10)
+    val Card = Color(0xFF1B1B1D)
     /** The widget's own background, for the live preview. */
     val WidgetCard = Color(0xFF1B1B1D)
     val WidgetDotOff = Color(0xFF2E2E30)
     /** Selected range in the calendar. */
-    val Band = Color(0xFF2A2A2A)
-    val SheetBorder = Color(0xFF262626)
-    val Border = Color(0xFF3A3A3A)
-    val Divider = Color(0xFF1F1F1F)
-    val Muted = Color(0xFF5A5A5A)
-    val Placeholder = Color(0xFF6E6E6E)
-    val DotOff = Color(0xFF1A1A1A)
+    val Band = Color(0xFF2A2A2D)
+    val SheetBorder = Color(0xFF2E2E30)
+    val Border = Color(0xFF3A3A3E)
+    val Divider = Color(0xFF262629)
+    val Muted = Color(0xFF5C5C60)
+    val Placeholder = Color(0xFF727276)
+    val DotOff = Color(0xFF1F1F21)
     val Text = Color(0xFFFFFFFF)
-    val Secondary = Color(0xFF8E8E8E)
+    val Secondary = Color(0xFF9A9A9E)
     /** Quieter body text and weekend days, between [Secondary] and [Text]. */
-    val Soft = Color(0xFFBDBDBD)
-    val Accent = Color(0xFFD71921)
+    val Soft = Color(0xFFC4C4C8)
+    val Accent = Color(0xFF3A84FE)
     val Error = Color(0xFFFF5A5A)
 }
 

@@ -55,7 +55,7 @@ import java.time.temporal.ChronoUnit
 private enum class ChangeDay { Tomorrow, Today, Other }
 
 /** Date hint on an active (white) quick-cancel pill. */
-private val ActiveHint = Color(0xFF4A4A4A)
+private val ActiveHint = Color(0xFF4A4A4E)
 
 @Composable
 internal fun ChangesTab(config: Config, onUpdate: ConfigUpdate, onEditDay: (LocalDate) -> Unit) {

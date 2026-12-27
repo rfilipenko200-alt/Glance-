@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#121212</color>
+    <color name="ic_launcher_background">#0F0F10</color>
 
-    <!-- Widget palette (light), matched to Nothing's own widgets. values-night overrides it;
-         the launcher picks per theme. -->
-    <color name="widget_bg">#F2F2F4</color>
-    <color name="widget_text">#000000</color>
-    <color name="widget_sub">#666666</color>
-    <color name="widget_accent">#D71921</color>
+    <!-- Widget palette: graphite and blue in both system themes. -->
+    <color name="widget_bg">#1B1B1D</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_sub">#9A9A9E</color>
+    <color name="widget_accent">#3A84FE</color>
+    <color name="widget_window">#0F0F10</color>
 </resources>
