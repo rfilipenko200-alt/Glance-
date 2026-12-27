@@ -49,7 +49,7 @@ class LessonWidget : GlanceAppWidget() {
 
 /** The current time, updated at each minute boundary while the composition is alive. */
 @Composable
-private fun currentMinute(): State<LocalDateTime> = produceState(LocalDateTime.now()) {
+internal fun currentMinute(): State<LocalDateTime> = produceState(LocalDateTime.now()) {
     while (true) {
         val now = LocalDateTime.now()
         delay(Duration.between(now, now.truncatedTo(ChronoUnit.MINUTES).plusMinutes(1)).toMillis() + 50)

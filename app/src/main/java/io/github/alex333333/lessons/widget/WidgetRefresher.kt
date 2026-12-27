@@ -10,13 +10,17 @@ object WidgetRefresher {
 
     /** Redraws every widget instance and reschedules the next redraw; a no-op without widgets. */
     suspend fun refresh(context: Context) {
-        val ids = GlanceAppWidgetManager(context).getGlanceIds(LessonWidget::class.java)
-        if (ids.isEmpty()) {
+        val manager = GlanceAppWidgetManager(context)
+        val none = listOf(LessonWidget::class.java, DarkWideWidget::class.java, DarkSmallWidget::class.java)
+            .all { manager.getGlanceIds(it).isEmpty() }
+        if (none) {
             WidgetUpdateScheduler.cancel(context)
             return
         }
         // Also scheduled here because an already running Glance session does not re-run provideGlance.
         WidgetUpdateScheduler.schedule(context, ConfigRepository.get(context).config.first())
         LessonWidget().updateAll(context)
+        DarkWideWidget().updateAll(context)
+        DarkSmallWidget().updateAll(context)
     }
 }

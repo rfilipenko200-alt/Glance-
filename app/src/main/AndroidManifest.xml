@@ -38,6 +38,30 @@
                 android:resource="@xml/lesson_widget_info" />
         </receiver>
 
+        <receiver
+            android:name=".widget.DarkWideReceiver"
+            android:exported="true"
+            android:label="@string/dark_wide_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dark_wide_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.DarkSmallReceiver"
+            android:exported="true"
+            android:label="@string/dark_small_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/dark_small_info" />
+        </receiver>
+
         <!-- Target of the redraw alarm (explicit PendingIntent only). -->
         <receiver
             android:name=".widget.RefreshReceiver"
