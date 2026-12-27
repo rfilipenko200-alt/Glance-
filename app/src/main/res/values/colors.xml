@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- старые цвета, которые нужны проекту -->
+    <!-- старые цвета, нужные проекту -->
     <color name="widget_window">#0D0D12</color>
     <color name="ic_launcher_background">#121212</color>
+    <color name="widget_bg">#1B1B1D</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_sub">#9A9A9E</color>
+    <color name="widget_accent">#3A84FE</color>
 
     <!-- новые цвета тёмной темы -->
     <color name="w_dark_bg">#0D0D12</color>
