@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
@@ -16,6 +17,7 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.AndroidRemoteViews
 import androidx.glance.appwidget.LinearProgressIndicator
 import androidx.glance.background
+import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -42,6 +44,7 @@ private class Skin(
     val card: Int,
     val clockBig: Int,
     val clockSmall: Int,
+    val date: Int,
 )
 
 private val Blue = Color(0xFF4F8DF7)
@@ -49,13 +52,13 @@ private val Blue = Color(0xFF4F8DF7)
 private val DarkSkin = Skin(
     Color(0xFFF7F8FA), Color(0xFF8D93A3), Color(0xFF7FAAF7), Color(0xFF2D2C36),
     R.drawable.dark_widget_bg, R.drawable.dark_widget_card,
-    R.layout.dark_clock_big, R.layout.dark_clock_small,
+    R.layout.dark_clock_big, R.layout.dark_clock_small, R.layout.dark_date,
 )
 
 private val LightSkin = Skin(
     Color(0xFF0E0D12), Color(0xFF6B7080), Color(0xFF3B6FD4), Color(0xFFE5E6EA),
     R.drawable.light_widget_bg, R.drawable.light_widget_card,
-    R.layout.light_clock_big, R.layout.light_clock_small,
+    R.layout.light_clock_big, R.layout.light_clock_small, R.layout.light_date,
 )
 
 private val LocalSkin = compositionLocalOf { DarkSkin }
@@ -90,9 +93,11 @@ private fun Root(model: DarkModel, wide: Boolean) {
     if (wide) Wide(model, modifier) else Small(model, modifier)
 }
 
+/** A system-drawn view (clock or date) that keeps itself current without a widget redraw. */
 @Composable
-private fun Clock(layout: Int) =
+private fun Live(layout: Int, height: Dp) = Box(GlanceModifier.height(height)) {
     AndroidRemoteViews(RemoteViews(LocalContext.current.packageName, layout))
+}
 
 @Composable
 private fun Progress(progress: Float) = LinearProgressIndicator(
@@ -108,7 +113,7 @@ private fun Wide(model: DarkModel, modifier: GlanceModifier) {
     Row(modifier) {
         Column(GlanceModifier.width(half).fillMaxHeight()) {
             Bold("Glance.", 14)
-            Clock(LocalSkin.current.clockBig)
+            Live(LocalSkin.current.clockBig, 60.dp)
             Label(model.status, LocalSkin.current.accentText)
             if (model.subject.isNotEmpty()) Bold(model.subject, 17)
             Spacer(GlanceModifier.defaultWeight())
@@ -126,7 +131,7 @@ private fun Wide(model: DarkModel, modifier: GlanceModifier) {
         }
         Spacer(GlanceModifier.width(12.dp))
         Column(GlanceModifier.defaultWeight().fillMaxHeight()) {
-            Label(model.date)
+            Live(LocalSkin.current.date, 14.dp)
             Spacer(GlanceModifier.height(8.dp))
             if (model.cardTitle.isNotEmpty()) {
                 Card(model, titleSize = 19)
@@ -147,9 +152,9 @@ private fun Small(model: DarkModel, modifier: GlanceModifier) {
         Row(GlanceModifier.fillMaxWidth()) {
             Bold("Glance.", 13)
             Spacer(GlanceModifier.defaultWeight())
-            Label(model.date, LocalSkin.current.grey, 9)
+            Live(LocalSkin.current.date, 14.dp)
         }
-        Clock(LocalSkin.current.clockSmall)
+        Live(LocalSkin.current.clockSmall, 52.dp)
         Label(
             if (model.subject.isEmpty()) model.status else "${model.status} · ${model.subject.uppercase()}",
             LocalSkin.current.accentText,
